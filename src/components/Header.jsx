@@ -39,7 +39,7 @@ const Header = () => {
         </nav>
 
         <a 
-          href="https://github.com/yourusername" 
+          href="https://github.com/supto707" 
           target="_blank" 
           rel="noopener noreferrer"
           className="bg-purple-600 text-white px-6 py-2 rounded-lg font-medium hover:bg-purple-700 transition-colors flex items-center gap-2"
