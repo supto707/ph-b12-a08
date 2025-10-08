@@ -61,21 +61,21 @@ const Apps = () => {
     <div className="bg-white min-h-screen">
       <div className="container mx-auto px-4 py-12">
         {/* Header */}
-        <div className="text-center mb-12">
-          <h1 className="text-5xl font-bold text-gray-900 mb-4">All Apps</h1>
-          <p className="text-xl text-gray-600">Browse our collection of apps</p>
+        <div className="text-center mb-8 md:mb-12">
+          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">All Apps</h1>
+          <p className="text-lg md:text-xl text-gray-600">Browse our collection of apps</p>
         </div>
 
         {/* Search and Filter */}
-        <div className="flex flex-col md:flex-row justify-between items-center mb-12 gap-4">
-          <div className="text-lg text-gray-700">
+        <div className="flex flex-col lg:flex-row justify-between items-center mb-8 md:mb-12 gap-4">
+          <div className="text-base md:text-lg text-gray-700 order-2 lg:order-1">
             Total Apps: <span className="font-bold text-purple-600">{filteredApps.length}</span>
           </div>
-          <div className="flex gap-4">
+          <div className="flex flex-col sm:flex-row gap-4 w-full lg:w-auto order-1 lg:order-2">
             <select 
               onChange={handleSort} 
               value={sortOrder} 
-              className="border-2 border-gray-300 rounded-xl px-4 py-3 text-lg focus:border-purple-600 focus:outline-none"
+              className="border-2 border-gray-300 rounded-xl px-4 py-3 text-base md:text-lg focus:border-purple-600 focus:outline-none w-full sm:w-auto"
             >
               <option value="">Sort by Downloads</option>
               <option value="high-low">High to Low</option>
@@ -86,25 +86,25 @@ const Apps = () => {
               placeholder="Search by title..."
               value={searchQuery}
               onChange={handleSearch}
-              className="border-2 border-gray-300 rounded-xl px-6 py-3 text-lg w-80 focus:border-purple-600 focus:outline-none"
+              className="border-2 border-gray-300 rounded-xl px-4 md:px-6 py-3 text-base md:text-lg w-full sm:w-80 focus:border-purple-600 focus:outline-none"
             />
           </div>
         </div>
 
         {/* Apps Grid */}
         {loading ? (
-          <div className="flex justify-center py-20">
+          <div className="flex justify-center py-12 md:py-20">
             <Loader />
           </div>
         ) : filteredApps.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 lg:gap-8">
             {filteredApps.map(app => (
               <AppCard key={app.id} app={app} />
             ))}
           </div>
         ) : (
-          <div className="text-center py-20">
-            <h3 className="text-2xl font-bold text-gray-900 mb-4">No App Found</h3>
+          <div className="text-center py-12 md:py-20">
+            <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-4">No App Found</h3>
             <p className="text-gray-600">Try adjusting your search terms.</p>
           </div>
         )}

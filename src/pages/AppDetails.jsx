@@ -61,31 +61,31 @@ const AppDetails = () => {
       <Toaster position="top-right" />
       <div className="container mx-auto px-4 py-12">
         {/* App Info Section */}
-        <div className="flex flex-col lg:flex-row gap-12 mb-16">
-          <div className="lg:w-1/3">
+        <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 mb-12 lg:mb-16">
+          <div className="lg:w-1/3 flex justify-center">
             <img 
               src={app.image} 
               alt={app.title} 
-              className="w-64 h-64 rounded-3xl mx-auto shadow-2xl object-cover"
+              className="w-48 h-48 md:w-64 md:h-64 rounded-3xl shadow-2xl object-cover"
             />
           </div>
-          <div className="lg:w-2/3">
-            <h1 className="text-5xl font-bold text-gray-900 mb-4">{app.title}</h1>
-            <p className="text-2xl text-gray-600 mb-8">{app.companyName}</p>
+          <div className="lg:w-2/3 text-center lg:text-left">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">{app.title}</h1>
+            <p className="text-xl md:text-2xl text-gray-600 mb-6 md:mb-8">{app.companyName}</p>
             
-            <div className="flex items-center gap-8 mb-8">
+            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 sm:gap-8 mb-6 md:mb-8">
               <div className="flex items-center gap-2">
-                <span className="text-yellow-400 text-2xl">★</span>
-                <span className="text-2xl font-bold">{app.ratingAvg}</span>
+                <span className="text-yellow-400 text-xl md:text-2xl">★</span>
+                <span className="text-xl md:text-2xl font-bold">{app.ratingAvg}</span>
               </div>
-              <div className="text-xl text-gray-600">{app.reviews.toLocaleString()} Reviews</div>
-              <div className="text-xl text-gray-600">{formatDownloads(app.downloads)} Downloads</div>
+              <div className="text-base md:text-xl text-gray-600">{app.reviews.toLocaleString()} Reviews</div>
+              <div className="text-base md:text-xl text-gray-600">{formatDownloads(app.downloads)} Downloads</div>
             </div>
             
             <button
               onClick={handleInstall}
               disabled={isInstalled}
-              className={`px-12 py-4 rounded-xl font-bold text-xl transition-colors ${
+              className={`px-8 md:px-12 py-3 md:py-4 rounded-xl font-bold text-lg md:text-xl transition-colors w-full sm:w-auto ${
                 isInstalled 
                   ? 'bg-green-100 text-green-700 cursor-not-allowed' 
                   : 'bg-blue-600 hover:bg-blue-700 text-white'
@@ -97,14 +97,14 @@ const AppDetails = () => {
         </div>
 
         {/* Reviews Chart */}
-        <div className="mb-16">
-          <h2 className="text-3xl font-bold text-gray-900 mb-8">Reviews</h2>
-          <div className="bg-gray-50 rounded-2xl p-8">
-            <ResponsiveContainer width="100%" height={400}>
+        <div className="mb-12 lg:mb-16">
+          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6 md:mb-8">Reviews</h2>
+          <div className="bg-gray-50 rounded-2xl p-4 md:p-8">
+            <ResponsiveContainer width="100%" height={300} className="md:!h-96">
               <BarChart data={app.ratings}>
                 <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="name" />
-                <YAxis />
+                <XAxis dataKey="name" fontSize={12} />
+                <YAxis fontSize={12} />
                 <Tooltip />
                 <Bar dataKey="count" fill="#8b5cf6" radius={[4, 4, 0, 0]} />
               </BarChart>
@@ -114,8 +114,8 @@ const AppDetails = () => {
 
         {/* Description */}
         <div>
-          <h2 className="text-3xl font-bold text-gray-900 mb-8">Description</h2>
-          <p className="text-xl text-gray-700 leading-relaxed">{app.description}</p>
+          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6 md:mb-8">Description</h2>
+          <p className="text-base md:text-lg lg:text-xl text-gray-700 leading-relaxed">{app.description}</p>
         </div>
       </div>
     </div>

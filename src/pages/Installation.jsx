@@ -35,36 +35,36 @@ const Installation = () => {
       <Toaster position="top-right" />
       <div className="container mx-auto px-4 py-12">
         {/* Header */}
-        <div className="text-center mb-12">
-          <h1 className="text-5xl font-bold text-gray-900 mb-4">My Installation</h1>
-          <p className="text-xl text-gray-600">Here are the apps you have installed</p>
+        <div className="text-center mb-8 md:mb-12">
+          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">My Installation</h1>
+          <p className="text-lg md:text-xl text-gray-600">Here are the apps you have installed</p>
         </div>
 
         {installedApps.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 lg:gap-8">
             {installedApps.map(app => (
-              <div key={app.id} className="bg-white rounded-2xl shadow-lg p-6 relative">
+              <div key={app.id} className="bg-white rounded-2xl shadow-lg p-4 md:p-6 relative">
                 <Link to={`/apps/${app.id}`} className="block">
                   <div className="text-center">
                     <img 
                       src={app.image} 
                       alt={app.title} 
-                      className="w-20 h-20 rounded-2xl mx-auto mb-4 object-cover"
+                      className="w-16 h-16 md:w-20 md:h-20 rounded-2xl mx-auto mb-3 md:mb-4 object-cover"
                     />
-                    <h3 className="font-bold text-lg text-gray-900 mb-1">{app.title}</h3>
-                    <p className="text-gray-500 text-sm mb-3">{app.companyName}</p>
-                    <div className="flex justify-between items-center mb-4">
+                    <h3 className="font-bold text-base md:text-lg text-gray-900 mb-1">{app.title}</h3>
+                    <p className="text-gray-500 text-xs md:text-sm mb-3">{app.companyName}</p>
+                    <div className="flex justify-between items-center mb-3 md:mb-4">
                       <div className="flex items-center space-x-1">
-                        <span className="text-yellow-400 text-lg">★</span>
-                        <span className="font-semibold text-gray-900">{app.ratingAvg}</span>
+                        <span className="text-yellow-400 text-base md:text-lg">★</span>
+                        <span className="font-semibold text-gray-900 text-sm md:text-base">{app.ratingAvg}</span>
                       </div>
-                      <span className="text-gray-600 font-medium">{formatDownloads(app.downloads)}</span>
+                      <span className="text-gray-600 font-medium text-sm md:text-base">{formatDownloads(app.downloads)}</span>
                     </div>
                   </div>
                 </Link>
                 <button
                   onClick={() => handleUninstall(app.id, app.title)}
-                  className="w-full bg-red-500 hover:bg-red-600 text-white font-semibold py-3 rounded-xl transition-colors"
+                  className="w-full bg-red-500 hover:bg-red-600 text-white font-semibold py-2 md:py-3 rounded-xl transition-colors text-sm md:text-base"
                 >
                   Uninstall
                 </button>
@@ -72,12 +72,12 @@ const Installation = () => {
             ))}
           </div>
         ) : (
-          <div className="text-center py-20">
-            <div className="text-6xl mb-8">📱</div>
-            <h3 className="text-2xl font-bold text-gray-900 mb-4">You have not installed any apps yet.</h3>
+          <div className="text-center py-12 md:py-20">
+            <div className="text-4xl md:text-6xl mb-6 md:mb-8">📱</div>
+            <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-4">You have not installed any apps yet.</h3>
             <Link 
               to="/apps" 
-              className="bg-purple-600 hover:bg-purple-700 text-white font-semibold py-4 px-12 rounded-xl text-lg transition-colors"
+              className="bg-purple-600 hover:bg-purple-700 text-white font-semibold py-3 md:py-4 px-8 md:px-12 rounded-xl text-base md:text-lg transition-colors inline-block"
             >
               Browse Apps
             </Link>
