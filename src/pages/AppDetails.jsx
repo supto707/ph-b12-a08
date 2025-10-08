@@ -3,11 +3,16 @@ import { useParams, Link } from 'react-router-dom';
 import { apps } from '../data/apps';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import toast, { Toaster } from 'react-hot-toast';
+import downloadsIcon from '../assets/icon-downloads.png';
+import ratingsIcon from '../assets/icon-ratings.png';
+import reviewIcon from '../assets/icon-review.png';
+import appNotFoundIcon from '../assets/App-Error.png';
 
 const AppDetails = () => {
   const { id } = useParams();
   const [app, setApp] = useState(null);
   const [isInstalled, setIsInstalled] = useState(false);
+  const [isInstalling, setIsInstalling] = useState(false);
 
   useEffect(() => {
     const selectedApp = apps.find(app => app.id === parseInt(id));
@@ -22,9 +27,13 @@ const AppDetails = () => {
   const handleInstall = () => {
     const installedApps = JSON.parse(localStorage.getItem('installedApps')) || [];
     if (!installedApps.includes(app.id)) {
-      localStorage.setItem('installedApps', JSON.stringify([...installedApps, app.id]));
-      setIsInstalled(true);
-      toast.success(`${app.title} installed successfully!`);
+      setIsInstalling(true);
+      setTimeout(() => {
+        localStorage.setItem('installedApps', JSON.stringify([...installedApps, app.id]));
+        setIsInstalled(true);
+        setIsInstalling(false);
+        toast.success(`${app.title} installed successfully!`);
+      }, 2000);
     }
   };
 
@@ -42,11 +51,18 @@ const AppDetails = () => {
       <div className="bg-white min-h-screen">
         <div className="container mx-auto px-4 py-20">
           <div className="text-center">
-            <h1 className="text-4xl font-bold text-gray-900 mb-4">App Not Found</h1>
-            <p className="text-gray-600 mb-8">The app you're looking for doesn't exist.</p>
+            <div className="mb-12">
+              <img 
+                src={appNotFoundIcon} 
+                alt="App Not Found" 
+                className="w-80 h-80 mx-auto mb-8 object-contain"
+              />
+            </div>
+            <h1 className="text-5xl font-bold text-gray-900 mb-6">App Not Found</h1>
+            <p className="text-gray-600 mb-10 text-xl max-w-md mx-auto">The app you're looking for doesn't exist or has been removed.</p>
             <Link 
               to="/apps" 
-              className="bg-purple-600 hover:bg-purple-700 text-white font-semibold py-3 px-8 rounded-xl transition-colors"
+              className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-10 rounded-2xl transition-colors text-lg"
             >
               Browse All Apps
             </Link>
@@ -59,54 +75,108 @@ const AppDetails = () => {
   return (
     <div className="bg-white min-h-screen">
       <Toaster position="top-right" />
-      <div className="container mx-auto px-4 py-12">
+      <div className="container mx-auto px-4 py-8">
         {/* App Info Section */}
-        <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 mb-12 lg:mb-16">
-          <div className="lg:w-1/3 flex justify-center">
+        <div className="flex flex-col lg:flex-row gap-8 mb-12">
+          {/* App Image */}
+          <div className="lg:w-1/4">
             <img 
               src={app.image} 
               alt={app.title} 
-              className="w-48 h-48 md:w-64 md:h-64 rounded-3xl shadow-2xl object-cover"
+              className="w-40 h-40 rounded-3xl object-cover mx-auto lg:mx-0 shadow-lg"
             />
           </div>
-          <div className="lg:w-2/3 text-center lg:text-left">
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">{app.title}</h1>
-            <p className="text-xl md:text-2xl text-gray-600 mb-6 md:mb-8">{app.companyName}</p>
+          
+          {/* App Details */}
+          <div className="lg:w-3/4">
+            <h1 className="text-4xl font-bold text-gray-900 mb-2">{app.title}</h1>
+            <p className="text-gray-600 text-lg mb-6">{app.companyName}</p>
             
-            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 sm:gap-8 mb-6 md:mb-8">
-              <div className="flex items-center gap-2">
-                <span className="text-yellow-400 text-xl md:text-2xl">★</span>
-                <span className="text-xl md:text-2xl font-bold">{app.ratingAvg}</span>
+            {/* Stats Row */}
+            <div className="flex flex-wrap items-center gap-8 mb-8">
+              <div className="flex items-center gap-3">
+                <img src={ratingsIcon} alt="Rating" className="w-6 h-6" />
+                <div>
+                  <div className="text-2xl font-bold text-gray-900">{app.ratingAvg}</div>
+                  <div className="text-sm text-gray-500">Rating</div>
+                </div>
               </div>
-              <div className="text-base md:text-xl text-gray-600">{app.reviews.toLocaleString()} Reviews</div>
-              <div className="text-base md:text-xl text-gray-600">{formatDownloads(app.downloads)} Downloads</div>
+              <div className="flex items-center gap-3">
+                <img src={downloadsIcon} alt="Downloads" className="w-6 h-6" />
+                <div>
+                  <div className="text-2xl font-bold text-gray-900">{formatDownloads(app.downloads)}</div>
+                  <div className="text-sm text-gray-500">Downloads</div>
+                </div>
+              </div>
+              <div className="flex items-center gap-3">
+                <img src={reviewIcon} alt="Reviews" className="w-6 h-6" />
+                <div>
+                  <div className="text-2xl font-bold text-gray-900">{app.reviews.toLocaleString()}</div>
+                  <div className="text-sm text-gray-500">Reviews</div>
+                </div>
+              </div>
             </div>
             
             <button
               onClick={handleInstall}
-              disabled={isInstalled}
-              className={`px-8 md:px-12 py-3 md:py-4 rounded-xl font-bold text-lg md:text-xl transition-colors w-full sm:w-auto ${
+              disabled={isInstalled || isInstalling}
+              className={`px-12 py-4 rounded-2xl font-bold text-lg transition-all duration-200 flex items-center gap-3 ${
                 isInstalled 
-                  ? 'bg-green-100 text-green-700 cursor-not-allowed' 
-                  : 'bg-blue-600 hover:bg-blue-700 text-white'
+                  ? 'bg-gray-200 text-gray-600 cursor-not-allowed' 
+                  : isInstalling
+                  ? 'bg-blue-400 text-white cursor-not-allowed'
+                  : 'bg-blue-600 hover:bg-blue-700 text-white shadow-lg hover:shadow-xl'
               }`}
             >
-              {isInstalled ? '✓ Installed' : 'Install'}
+              {isInstalling ? (
+                <>
+                  <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
+                  Installing...
+                </>
+              ) : isInstalled ? (
+                'Installed'
+              ) : (
+                `Install • ${app.size}MB`
+              )}
             </button>
           </div>
         </div>
 
         {/* Reviews Chart */}
-        <div className="mb-12 lg:mb-16">
-          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6 md:mb-8">Reviews</h2>
-          <div className="bg-gray-50 rounded-2xl p-4 md:p-8">
-            <ResponsiveContainer width="100%" height={300} className="md:!h-96">
-              <BarChart data={app.ratings}>
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="name" fontSize={12} />
-                <YAxis fontSize={12} />
-                <Tooltip />
-                <Bar dataKey="count" fill="#8b5cf6" radius={[4, 4, 0, 0]} />
+        <div className="mb-12">
+          <h2 className="text-3xl font-bold text-gray-900 mb-8">App Review Chart</h2>
+          <div className="bg-gray-50 rounded-3xl p-8">
+            <ResponsiveContainer width="100%" height={400}>
+              <BarChart data={app.ratings} margin={{ top: 20, right: 30, left: 20, bottom: 20 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+                <XAxis 
+                  dataKey="name" 
+                  fontSize={16} 
+                  axisLine={false} 
+                  tickLine={false}
+                  tick={{ fill: '#374151', fontWeight: 600 }}
+                />
+                <YAxis 
+                  fontSize={16} 
+                  axisLine={false} 
+                  tickLine={false}
+                  tick={{ fill: '#374151', fontWeight: 600 }}
+                />
+                <Tooltip 
+                  contentStyle={{ 
+                    backgroundColor: '#fff', 
+                    border: 'none',
+                    borderRadius: '16px',
+                    boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1)'
+                  }}
+                  cursor={{ fill: 'rgba(59, 130, 246, 0.1)' }}
+                />
+                <Bar 
+                  dataKey="count" 
+                  fill="#3b82f6"
+                  radius={[12, 12, 0, 0]}
+                  maxBarSize={100}
+                />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -114,8 +184,10 @@ const AppDetails = () => {
 
         {/* Description */}
         <div>
-          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6 md:mb-8">Description</h2>
-          <p className="text-base md:text-lg lg:text-xl text-gray-700 leading-relaxed">{app.description}</p>
+          <h2 className="text-3xl font-bold text-gray-900 mb-8">App Description</h2>
+          <div className="bg-gray-50 rounded-3xl p-8">
+            <p className="text-gray-700 leading-relaxed text-lg">{app.description}</p>
+          </div>
         </div>
       </div>
     </div>
