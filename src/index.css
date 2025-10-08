@@ -26,10 +26,14 @@
 /* Focus styles */
 button:focus,
 input:focus,
-select:focus,
-a:focus {
+select:focus {
   outline: 2px solid #8b5cf6;
   outline-offset: 2px;
+}
+
+/* Remove focus outline from nav links */
+nav a:focus {
+  outline: none;
 }
 
 /* Loading animation */

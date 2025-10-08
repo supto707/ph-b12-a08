@@ -25,14 +25,24 @@ const Home = () => {
             Our goal is to turn your ideas into digital experiences that truly make an impact.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4 mb-6 px-4">
-            <button className="flex items-center justify-center gap-2 bg-white border border-gray-300 px-4 md:px-6 py-3 rounded-lg hover:shadow-md transition-shadow">
+            <a 
+              href="https://play.google.com/store" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-2 bg-white border border-gray-300 px-4 md:px-6 py-3 rounded-lg hover:shadow-md transition-shadow"
+            >
               <img src={googlePlay} alt="Google Play" className="w-6 h-6" />
               <span className="font-medium">Google Play</span>
-            </button>
-            <button className="flex items-center justify-center gap-2 bg-white border border-gray-300 px-4 md:px-6 py-3 rounded-lg hover:shadow-md transition-shadow">
+            </a>
+            <a 
+              href="https://www.apple.com/app-store/" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-2 bg-white border border-gray-300 px-4 md:px-6 py-3 rounded-lg hover:shadow-md transition-shadow"
+            >
               <img src={appStore} alt="App Store" className="w-6 h-6" />
               <span className="font-medium">App Store</span>
-            </button>
+            </a>
           </div>
           <div className="max-w-sm md:max-w-lg lg:max-w-xl mx-auto px-4 -mb-1">
             <img src={hero} alt="Hero" className="w-full h-auto block" />

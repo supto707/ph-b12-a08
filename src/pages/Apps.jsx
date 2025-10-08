@@ -21,9 +21,9 @@ const Apps = () => {
     );
     
     if (sort === 'high-low') {
-      filtered.sort((a, b) => b.downloads - a.downloads);
+      filtered.sort((a, b) => b.downloads - a.downloads); // High to Low downloads
     } else if (sort === 'low-high') {
-      filtered.sort((a, b) => a.downloads - b.downloads);
+      filtered.sort((a, b) => a.downloads - b.downloads); // Low to High downloads
     }
     
     return filtered;

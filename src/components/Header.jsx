@@ -19,7 +19,7 @@ const Header = () => {
             <NavLink 
               to="/" 
               className={({ isActive }) => 
-                isActive ? 'text-purple-600 border-b-2 border-purple-600 font-medium' : 'text-gray-600 hover:text-purple-600'
+                isActive ? 'text-purple-600 font-medium border-b-2 border-purple-600 pb-1' : 'text-gray-600 hover:text-purple-600'
               }
             >
               Home
@@ -27,7 +27,7 @@ const Header = () => {
             <NavLink 
               to="/apps" 
               className={({ isActive }) => 
-                isActive ? 'text-purple-600 border-b-2 border-purple-600 font-medium' : 'text-gray-600 hover:text-purple-600'
+                isActive ? 'text-purple-600 font-medium border-b-2 border-purple-600 pb-1' : 'text-gray-600 hover:text-purple-600'
               }
             >
               Apps
@@ -35,7 +35,7 @@ const Header = () => {
             <NavLink 
               to="/installation" 
               className={({ isActive }) => 
-                isActive ? 'text-purple-600 border-b-2 border-purple-600 font-medium' : 'text-gray-600 hover:text-purple-600'
+                isActive ? 'text-purple-600 font-medium border-b-2 border-purple-600 pb-1' : 'text-gray-600 hover:text-purple-600'
               }
             >
               Installation
