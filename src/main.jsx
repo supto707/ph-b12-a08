@@ -1,4 +1,4 @@
-import { StrictMode, Suspense } from 'react'
+import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
@@ -8,7 +8,7 @@ import Apps from './pages/Apps'
 import Installation from './pages/Installation'
 import AppDetails from './pages/AppDetails'
 import ErrorPage from './pages/ErrorPage'
-import Loader from './components/Loader'
+import PageWrapper from './components/PageWrapper'
 import { Toaster } from 'react-hot-toast'
 
 const router = createBrowserRouter([
@@ -20,33 +20,33 @@ const router = createBrowserRouter([
       {
         path: '/',
         element: (
-          <Suspense fallback={<Loader text="Loading Home..." />}>
+          <PageWrapper text="Loading Home...">
             <Home />
-          </Suspense>
+          </PageWrapper>
         ),
       },
       {
         path: '/apps',
         element: (
-          <Suspense fallback={<Loader text="Loading Apps..." />}>
+          <PageWrapper text="Loading Apps...">
             <Apps />
-          </Suspense>
+          </PageWrapper>
         ),
       },
       {
         path: '/installation',
         element: (
-          <Suspense fallback={<Loader text="Loading Installation..." />}>
+          <PageWrapper text="Loading Installation...">
             <Installation />
-          </Suspense>
+          </PageWrapper>
         ),
       },
       {
         path: '/apps/:id',
         element: (
-          <Suspense fallback={<Loader text="Loading App Details..." />}>
+          <PageWrapper text="Loading App Details...">
             <AppDetails />
-          </Suspense>
+          </PageWrapper>
         ),
       },
     ],
